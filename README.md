@@ -18,7 +18,7 @@
 | 老闆卡在哪裡 | [介紹頁：四個痛點](https://imlenaaa.github.io/chuanyutang-system/#s0) | 訪談裡說的話和公開資料 |
 | 怎麼解決 | [介紹頁：做法](https://imlenaaa.github.io/chuanyutang-system/#s8) | 四個痛點各對到一個做法 |
 | 整個流程 | [介紹頁：流程](https://imlenaaa.github.io/chuanyutang-system/#s3) | 從一張照片到發出去，點「看完整流程圖」有細節 |
-| 每月花多少錢 | [介紹頁：費用](https://imlenaaa.github.io/chuanyutang-system/#cost) | 三種情況的每月預估，逐項明細點開看，官方來源放在最下面 |
+| 每月花多少錢 | [介紹頁：費用](https://imlenaaa.github.io/chuanyutang-system/#cost) | 每月約 700 到 1,550 元，逐項明細點開看，可以打勾試算，官方來源放在最下面 |
 | 今天要做什麼 | [Demo：今天](https://imlenaaa.github.io/chuanyutang-system/app/#today) | 手機的主畫面：今天要處理的事，和發文、素材、情報進貨、成效四個大主題 |
 | 自動排程發文 | [Demo：排程](https://imlenaaa.github.io/chuanyutang-system/app/#cal) | 兩週的排程，空檔可以一次補滿 |
 | 素材收集 | [Demo：照片](https://imlenaaa.github.io/chuanyutang-system/app/#mat)、[題目](https://imlenaaa.github.io/chuanyutang-system/app/#mat:t) | 店家照片，和 12 個主題、62 篇的題目 |
