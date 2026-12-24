@@ -1,0 +1,42 @@
+name: 每天抓菜價並更新網頁
+on:
+  schedule:
+    - cron: '30 22 * * *'   # 台北時間早上 6:30
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/configure-pages@v5
+      - name: 整理網頁檔案
+        run: mkdir _site && cp -r index.html img app _site/
+      - name: 先沿用網站上最後一次抓到的菜價
+        continue-on-error: true
+        run: |
+          if curl -fsS --max-time 10 "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/app/market.json" -o last.json && node -e "JSON.parse(require('fs').readFileSync('last.json'))"; then cp last.json _site/app/market.json; fi
+      - name: 抓農業部批發行情（只在每天排程或手動執行時抓，改網頁不用等；抓不到就沿用上一次的）
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: node tools/fetch-market.mjs _site/app/market.json
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
