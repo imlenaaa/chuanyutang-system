@@ -1,4 +1,4 @@
-const C='riverfish-21',CORE=['./','index.html','style.css','data.js','copy.js','demo.js','market.js','art.js','app.js','manifest.webmanifest','icons/192.png'];
+const C='riverfish-22',CORE=['./','index.html','style.css','data.js','copy.js','demo.js','market.js','art.js','app.js','manifest.webmanifest','icons/192.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('riverfish-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return;
